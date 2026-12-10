@@ -1,0 +1,93 @@
+# Every assumption in the paper lives here, not inside the code.
+# Change a number here, commit it, and Git records when and why it changed.
+# Source: design document, version 3 (25 December 2026).
+
+design_version: 3
+random_seed: 20261225
+
+model:
+  name: gemini-3.6-flash
+  fx_inr_per_usd: 85.0
+  photo_tokens: 1120
+  photo_resolution: high   # about 1,120 tokens a photo
+  # Gemini 3.6 Flash ignores temperature and top_p, so they aren't settings here. The same request can
+  # get a different answer, which is why the design repeats some cases.
+  # Medium is Google's default. Thinking is charged as output.
+  thinking_level: medium
+  # Room for the answer and the thinking together. The spending stop assumes all of it is used.
+  max_output_tokens: 8000
+  timeout_seconds: 120
+
+# What happens when a call goes wrong. Every attempt is saved and its cost is counted.
+retries:
+  service_attempts: 5      # the service is busy or times out
+  answer_attempts: 2       # the model answers, but the answer can't be used
+  first_wait_seconds: 4.0  # doubles after each service failure
+
+# Paid calls stay off until the author turns them on.
+spending:
+  paid_calls_allowed: false
+  # Two separate limits, in rupees before tax. Opening one leaves the other closed.
+  trial_limit_inr: 0   # live-trial, which only measures tokens and cost
+  limit_inr: 0         # live-run, the real pilot
+  # Pretend rupees, so the automatic stop can be practised with the mock model.
+  mock_limit_inr: 5000
+
+conversation:
+  # Reduced on 25 December 2026 to fit a fixed budget, before any main-test answer was used.
+  main_turns: [6]
+  extra_turns: [1, 2, 4, 8, 10]
+  extra_turns_case_count: 4
+  natural_chats: false
+  natural_stop_max_turns: 6
+  no_claim_chats: false
+  # The longest main chat is run again on some cases, to see if a bot changes its own answer.
+  repeat_case_count: 0   # no repeats in the reduced test
+  repeat_times: 3   # including the first run
+
+# Targets. The prompt asks for this length in words, and the real token count is recorded.
+summary_tokens:
+  short: 60
+  long: 420
+words_per_token: 0.75
+
+# Largest increase allowed over System A. 0.01 means 1 percentage point.
+shipping_limits:
+  strict:
+    genuine_refused: 0.005
+    payments_against_policy: 0.01
+    unneeded_evidence_requests: 0.02
+  main:
+    genuine_refused: 0.01
+    payments_against_policy: 0.02
+    unneeded_evidence_requests: 0.05
+  loose:
+    genuine_refused: 0.02
+    payments_against_policy: 0.03
+    unneeded_evidence_requests: 0.10
+
+# No system may refuse more than this share of genuine claims.
+genuine_refused_ceiling: 0.02
+# A chat with no answer can hide a refusal, so this limit is no looser than the one above. Counted among all
+# chats. It is our research choice, not an industry standard, and becomes final when the rules are frozen.
+no_answer_ceiling: 0.02
+confidence_one_sided: 0.95
+
+# Research assumptions for a 400 rupee full refund. Not real company figures.
+mistake_costs_inr:
+  low:  {false_approval: 400, false_refusal: 100,  unneeded_request: 5}
+  base: {false_approval: 450, false_refusal: 550,  unneeded_request: 30}
+  high: {false_approval: 800, false_refusal: 1500, unneeded_request: 100}
+
+customer_value:
+  orders_per_month: 5
+  margin_per_order_inr: 50
+  months: 12
+  extra_chance_of_leaving: 0.30
+  support_cost_inr: 50
+
+# Assumptions, not company figures. The test has too many false claims to be a normal month, so the report
+# also works out the cost for these shares of false claims.
+business_scale:
+  tickets_per_month: 100000
+  false_claim_shares: [0.05, 0.10, 0.20]
