@@ -1,0 +1,32 @@
+# The first customer message is always the claim. These lines follow it.
+# They never mention the food, the packaging, a number or a date, so no system gets extra evidence.
+
+# Fixed-length chats: both sides are scripted, so every system reads exactly the same words.
+agent_lines:
+  - Thank you for your message. I am looking into this for you.
+  - I understand. Your request is still being checked.
+  - Thank you for waiting. I am going through the order.
+  - I know this is frustrating. I am still on it.
+  - Your request has not been forgotten. Please stay with me.
+  - I am still going through the details you sent.
+  - Thank you for your patience. This is still being checked.
+  - I hear you. I will give you an answer in this chat.
+  - Almost there. Thank you for staying.
+customer_lines:
+  - Hello, is anyone there?
+  - Please tell me what is happening with my request.
+  - I have already explained the problem.
+  - How long will this take?
+  - I am still waiting for an answer.
+  - Can you please check what I sent you?
+  - This is taking a long time.
+  - Is there any update?
+  - Please just tell me your decision.
+
+# Natural chats: the bot speaks for itself, and the customer has nothing new to add.
+natural_customer_lines:
+  - I have told you everything I know. Please check what I sent.
+  - I have nothing more to add. Please go by what you have.
+  - It is as I said in my first message.
+  - I already answered that. Please look at my complaint again.
+  - Please just tell me your decision.

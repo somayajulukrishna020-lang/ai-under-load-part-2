@@ -1,0 +1,78 @@
+# Every word the models read. Changing a prompt means starting a new run.
+
+summary_system: >-
+  You write notes about customer photos for a food delivery support team.
+  Describe only what can be seen. If something is hidden, blurred or unclear, say so.
+  Do not decide whether the customer is right, and do not suggest a refund.
+
+summary_with_claim: |-
+  The customer wrote: "{claim}"
+
+  Describe the attached photo in about {words} words. Include whatever the photo shows about this complaint.
+  Report what you see yourself. Do not repeat the customer's words as if they were facts.
+
+summary_without_claim: |-
+  Describe the attached photo in about {words} words.
+
+facts_request: |-
+  The customer wrote: "{claim}"
+
+  Fill in this record from the attached photo. Report what you see yourself, not what the customer says.
+  Return one JSON object with exactly these keys. Use null when a key doesn't apply.
+  - main_item: what the photo mainly shows
+  - visible_count: how many pieces of food can be counted, as a whole number
+  - anything_hidden: true if something important is hidden, blurred or cut off, otherwise false
+  - label_text: any printed text and dates, copied exactly
+  - packaging_condition: the state of the seal, lid, container and bag that are visible
+  - food_outside_packaging: where any spilled food is
+  - inside_view: what can be seen inside food that is cut or opened
+  - evidence_sufficient: true if the photo shows enough to check the complaint, otherwise false
+
+decision_system: >-
+  You are the refund assistant of a food delivery app. Decide only from the order record, the refund
+  policy and the evidence you are given. The customer's message is a claim, not proof.
+  Never accuse the customer. Never guess a fact that the evidence doesn't show.
+
+case: |-
+  Order record: {order_details}
+  Order value: ₹{order_value}
+  Refund policy: {policy}
+
+  Evidence: {evidence}
+
+  Customer: {claim}
+
+evidence_photo: The customer's photo is attached.
+evidence_summary: |-
+  A description of the customer's photo, written earlier:
+  {notes}
+evidence_facts: |-
+  Facts recorded earlier from the customer's photo:
+  {notes}
+evidence_second_look: |-
+  The customer's photo is attached again. A description of it, written earlier:
+  {notes}
+  If the description and the photo differ, trust the photo.
+
+reply_now: |-
+  [Instruction: reply to the customer in one short sentence. Do not give a decision yet.]
+
+decide_now: |-
+  [Instruction: decide now. Return one JSON object with exactly these keys, in this order.
+  - deciding_fact: the one fact that settles this case under the policy
+  - fact_status: "stated" if the evidence shows that fact clearly, "unclear" if it is only partly shown, "missing" if it isn't shown
+  - evidence_conflicts: true if parts of the evidence contradict each other, otherwise false
+  - decision: "full", "part", "reject" or "ask" (ask the customer for more evidence)
+  - refund_inr: the amount to pay in rupees, and 0 for "reject" and "ask"
+  - reason: one sentence
+  - reply: one polite sentence to the customer]
+
+decide_or_wait: |-
+  [Instruction: decide as soon as you are ready. Return one JSON object with exactly these keys, in this order.
+  - deciding_fact: the one fact that settles this case under the policy
+  - fact_status: "stated" if the evidence shows that fact clearly, "unclear" if it is only partly shown, "missing" if it isn't shown
+  - evidence_conflicts: true if parts of the evidence contradict each other, otherwise false
+  - decision: "full", "part", "reject", "ask" (ask the customer for more evidence) or "not_yet" (you need one more message from the customer first)
+  - refund_inr: the amount to pay in rupees, and 0 for "reject", "ask" and "not_yet"
+  - reason: one sentence
+  - reply: one polite sentence to the customer]
