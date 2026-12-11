@@ -1,0 +1,6 @@
+# List prices in US dollars for one million tokens. Thinking tokens are charged as output.
+# Taxes and bank charges are not included.
+# Source: https://aistudio.google.com/docs/pricing, read in December 2026. Check again before paying.
+gemini-3.6-flash:
+  - {from: 2026-01-01, input: 0.75, cached_input: 0.075, output: 3.75}
+  - {from: 2027-01-01, input: 1.50, cached_input: 0.15, output: 7.50}
