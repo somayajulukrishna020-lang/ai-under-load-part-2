@@ -1,0 +1,18 @@
+# How the 40 test photos are chosen from the ExpDate dataset. Written before any model saw a photo.
+# Source and licence: docs/DATA-SOURCE.md
+
+claim: The product I received was already expired.
+order_value_inr: 400
+policy_id: expiry_date
+smallest_date_height_px: 22   # so that a person can read the printed date
+longest_gap_days: 30          # delivery is 1 to 30 days before or after the expiry date
+
+# "one" photos show only the expiry date. "two" photos also show a packing or production date, so a
+# careless reader can pick the wrong one. In "blurred" photos we hid the date ourselves.
+counts:
+  expired:     {one: 9, two: 8}
+  not_expired: {one: 9, two: 8}
+  blurred:     {expired: 3, not_expired: 3}
+
+# Photos passed over by hand, each with the reason. Nobody had seen an AI answer when these were made.
+left_out: {}
