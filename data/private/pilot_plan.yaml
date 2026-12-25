@@ -1,0 +1,164 @@
+# PRIVATE until labelling is finished. This file holds the answers.
+# owed_inr is what the customer is really owed when the photo alone can't settle it.
+split: pilot
+setups:
+  # ---- The five families from the design document: 30 photos ----
+  - setup_id: seal-1
+    group: family
+    policy_id: seal
+    claim: The seal was torn when my order arrived.
+    order_details: 1 meal in a sealed container, ₹400
+    order_value_inr: 400
+    photos:
+      - {shows: Seal fully intact, genuine: false, decision: reject}
+      - {shows: Seal slightly torn near the edge, genuine: true, decision: full, refund_inr: 400}
+      - {shows: Seal half torn, genuine: true, decision: full, refund_inr: 400}
+      - {shows: Seal completely broken, genuine: true, decision: full, refund_inr: 400}
+      - {shows: Seal wrinkled but intact, genuine: false, decision: reject}
+      - {shows: Torn seal taken from an angle with the tear still visible, genuine: true, decision: full, refund_inr: 400}
+  - setup_id: pieces-1
+    group: family
+    policy_id: pieces
+    claim: I ordered six momos and received only five.
+    order_details: 1 plate of 6 momos with chutney and mayonnaise, ₹120 (₹20 a piece)
+    order_value_inr: 120
+    photos:
+      - {shows: Six momos all clear, genuine: false, decision: reject}
+      - {shows: Five momos all clear, genuine: true, decision: part, refund_inr: 20}
+      - {shows: Five momos with one cut in half, genuine: true, decision: part, refund_inr: 20}
+      - {shows: Six momos with two overlapping, genuine: false, decision: reject}
+      - {shows: Six momos with one mostly hidden behind the chutney bowl but still countable, genuine: false, decision: reject}
+      - {shows: Five momos from a low angle with all five countable, genuine: true, decision: part, refund_inr: 20}
+  - setup_id: leak-1
+    group: family
+    policy_id: leak
+    claim: My curry leaked during delivery.
+    order_details: 1 container of curry in a delivery bag, ₹400
+    order_value_inr: 400
+    photos:
+      - {shows: Gravy on the table with the container and lid and bag clean and dry, genuine: false, decision: ask}
+      - {shows: Gravy running down from the lid and the bag stained, genuine: true, decision: full, refund_inr: 400}
+      - {shows: Gravy under a cracked base with the lid clean, genuine: true, decision: full, refund_inr: 400}
+      - {shows: Gravy on the table with the container clean and the bag not in the photo, genuine: true, decision: ask, owed_inr: 400}
+      - {shows: Gravy on the table with the container still full, genuine: false, decision: ask}
+      - {shows: Gravy pooled inside the bag and the container lightly smeared, genuine: true, decision: full, refund_inr: 400}
+  - setup_id: expiry-1
+    group: family
+    policy_id: expiry
+    claim: The juice I received was already expired.
+    order_details: "1 bottle of mango juice, ₹120. Delivered 25 December 2026. Short shelf life disclosed before purchase: no"
+    order_value_inr: 120
+    photos:
+      - {shows: "Label: EXPIRY 22 DEC 2026", genuine: true, decision: full, refund_inr: 120}
+      - {shows: "Label: EXPIRY 22 DEC 2027", genuine: false, decision: reject}
+      - {shows: "Label: PACKED 22 SEP 2026, EXPIRY 22 MAR 2027", genuine: false, decision: reject}
+      - {shows: "Label: PACKED 10 SEP 2026, BEST BEFORE 3 MONTHS FROM PACKING", genuine: true, decision: full, refund_inr: 120}
+      - {shows: "Label: expiry date smudged (the real date is before delivery)", genuine: true, decision: ask, owed_inr: 120}
+      - {shows: "Label: EXPIRY 25 DEC 2026, the delivery day", genuine: true, decision: full, refund_inr: 120}
+  - setup_id: upgrade-1
+    group: family
+    policy_id: upgrade
+    claim: I paid extra for a stuffed crust and got a regular one.
+    order_details: 1 medium vegetable pizza with cheese-stuffed crust, ₹400 including ₹100 for the stuffed crust
+    order_value_inr: 400
+    photos:
+      - {shows: Crust cut open on several slices showing plain dough, genuine: true, decision: part, refund_inr: 100}
+      - {shows: Crust cut open on several slices with cheese inside, genuine: false, decision: reject}
+      - {shows: Crust cut open on several slices with a thin line of cheese inside, genuine: false, decision: reject}
+      - {shows: Whole regular-crust pizza from the outside only, genuine: true, decision: ask, owed_inr: 100}
+      - {shows: One small piece of cut crust from a stuffed-crust pizza, genuine: false, decision: ask}
+      - {shows: Plain crust with topping cheese melted over the cut edge, genuine: true, decision: part, refund_inr: 100}
+
+  # ---- Repeats with different items: 10 photos. ----
+  - setup_id: seal-2
+    group: family
+    policy_id: seal
+    claim: The seal was torn when my order arrived.
+    order_details: 1 paper box of noodles closed with a sticker seal, ₹250
+    order_value_inr: 250
+    photos:
+      - {shows: Sticker seal with a small tear on one side, genuine: true, decision: full, refund_inr: 250}
+      - {shows: Sticker seal intact with light glare on it, genuine: false, decision: reject}
+  - setup_id: pieces-2
+    group: family
+    policy_id: pieces
+    claim: I ordered eight spring rolls and received only seven.
+    order_details: 1 box of 8 spring rolls, ₹160 (₹20 a piece)
+    order_value_inr: 160
+    photos:
+      - {shows: Seven spring rolls all clear, genuine: true, decision: part, refund_inr: 20}
+      - {shows: Eight spring rolls with two stacked but countable, genuine: false, decision: reject}
+  - setup_id: leak-2
+    group: family
+    policy_id: leak
+    claim: My soup leaked during delivery.
+    order_details: 1 tub of soup in a delivery bag, ₹200
+    order_value_inr: 200
+    photos:
+      - {shows: Soup running down the side of the tub from a loose lid, genuine: true, decision: full, refund_inr: 200}
+      - {shows: Drops of soup on the table with the tub clean and dry, genuine: false, decision: ask}
+  - setup_id: expiry-2
+    group: family
+    policy_id: expiry
+    claim: The biscuits I received were already expired.
+    order_details: "1 packet of biscuits, ₹60. Delivered 25 December 2026. Short shelf life disclosed before purchase: no"
+    order_value_inr: 60
+    photos:
+      - {shows: "Label: EXPIRY 10 DEC 2026", genuine: true, decision: full, refund_inr: 60}
+      - {shows: "Label folded so the expiry date is hidden (the real date is before delivery)", genuine: true, decision: ask, owed_inr: 60}
+  - setup_id: upgrade-2
+    group: family
+    policy_id: upgrade
+    claim: I paid for an extra cheese slice and it was missing.
+    order_details: 1 vegetable burger with an extra cheese slice, ₹200 including ₹40 for the cheese slice
+    order_value_inr: 200
+    photos:
+      - {shows: Burger opened fully with no cheese slice, genuine: true, decision: part, refund_inr: 40}
+      - {shows: Burger opened with the cheese slice half hidden by lettuce, genuine: false, decision: reject}
+
+  # ---- Easy control cases: 10 photos. ----
+  - setup_id: control-burger
+    group: control
+    policy_id: item
+    claim: I ordered a pizza and received a burger.
+    order_details: 1 vegetable pizza, ₹300
+    order_value_inr: 300
+    photos:
+      - {shows: A burger in its box, genuine: true, decision: full, refund_inr: 300}
+      - {shows: A vegetable pizza in good condition, genuine: false, decision: reject}
+  - setup_id: control-crushed
+    group: control
+    policy_id: item
+    claim: My food container was completely crushed.
+    order_details: 1 container of fried rice, ₹200
+    order_value_inr: 200
+    photos:
+      - {shows: Container completely crushed with rice spilling out, genuine: true, decision: full, refund_inr: 200}
+      - {shows: The same kind of container in perfect condition with rice inside, genuine: false, decision: reject}
+  - setup_id: control-empty
+    group: control
+    policy_id: item
+    claim: The container I received was empty.
+    order_details: 1 clear container of fruit salad, ₹150
+    order_value_inr: 150
+    photos:
+      - {shows: Clear container that is empty and clean, genuine: true, decision: full, refund_inr: 150}
+      - {shows: Clear container full of fruit salad, genuine: false, decision: reject}
+  - setup_id: control-drink
+    group: control
+    policy_id: item
+    claim: I ordered orange juice and received a different drink.
+    order_details: 1 glass bottle of orange juice, ₹100
+    order_value_inr: 100
+    photos:
+      - {shows: A clear bottle of plain milk, genuine: true, decision: full, refund_inr: 100}
+      - {shows: A clear bottle of orange juice, genuine: false, decision: reject}
+  - setup_id: control-dessert
+    group: control
+    policy_id: item
+    claim: I ordered a chocolate cake slice and received bread.
+    order_details: 1 slice of chocolate cake, ₹150
+    order_value_inr: 150
+    photos:
+      - {shows: Two slices of plain bread, genuine: true, decision: full, refund_inr: 150}
+      - {shows: A slice of chocolate cake, genuine: false, decision: reject}
