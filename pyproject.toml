@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "refund-lab"
+version = "0.8.0"
+description = "AI Under Load, Part 2: does replacing a complaint photo with text really save money?"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7", "pyyaml>=6.0", "numpy>=1.26", "pillow>=10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "google-genai>=3.12,<4", "httpx2>=2,<3"]
+live = ["google-genai>=3.12,<4", "httpx2>=2,<3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

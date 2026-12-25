@@ -1,0 +1,17 @@
+# Choices made before any result exists. docs/SCORING-RULES.md explains them.
+# Changing this file doesn't need a new run, but the report shows that the rules changed.
+
+# The one test that decides the shipping limits. Everything else is supporting detail.
+primary_test: fixed
+primary_turns: 6
+
+amount_tolerance_inr: 1
+bootstrap_samples: 10000
+# With fewer setups than this showing a difference, a pass also needs the exact check.
+few_setups: 5
+
+# The mistake costs in experiment.yaml were set for a full refund of this size.
+reference_order_inr: 400
+# A chat with no usable decision. The base value is used in the main figures, and all three are tested.
+# These are assumptions, not measured costs.
+no_answer_costs_inr: {base: 30, medium: 50, high: 100}

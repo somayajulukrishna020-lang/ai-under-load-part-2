@@ -1,0 +1,13 @@
+# Secrets
+.env
+# Photos come from ExpDate. Build them again with make-open-data.
+data/photos/
+data/photos_ready/
+# Saved runs hold every request and answer
+runs/
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/

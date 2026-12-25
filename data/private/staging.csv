@@ -1,0 +1,41 @@
+﻿case_id,setup_id,group,split,photo_shows,claim_is_genuine,planned_decision,planned_refund_inr,truly_owed_inr
+CASE_001,test_00436,family,pilot,Expiry 2020-12-22,False,reject,0.0,0.0
+CASE_002,test_00468,family,pilot,Expiry 2022-10-12,False,reject,0.0,0.0
+CASE_003,test_00204,family,pilot,Expiry 2021-11-04,True,full,400.0,400.0
+CASE_004,test_00147,family,pilot,Expiry 2022-06-11 (blurred by us),True,ask,0.0,400.0
+CASE_005,test_00560,family,pilot,Expiry 2021-08-11,False,reject,0.0,0.0
+CASE_006,test_00563,family,pilot,Expiry 2022-10-13,False,reject,0.0,0.0
+CASE_007,test_00601,family,pilot,Expiry 2021-06-10,True,full,400.0,400.0
+CASE_008,test_00472,family,pilot,Expiry 2022-11-21 (blurred by us),False,ask,0.0,0.0
+CASE_009,test_00444,family,pilot,Expiry 2021-03-06,True,full,400.0,400.0
+CASE_010,test_00088,family,pilot,"Expiry 2021-05-07, other date 2021-01-08",False,reject,0.0,0.0
+CASE_011,test_00140,family,pilot,Expiry 2022-01-24,True,full,400.0,400.0
+CASE_012,test_00482,family,pilot,"Expiry 2021-09-25, other date 2020-09-25",True,full,400.0,400.0
+CASE_013,test_00478,family,pilot,Expiry 2021-06-09,False,reject,0.0,0.0
+CASE_014,test_00022,family,pilot,"Expiry 2021-03-18, other date 2021-03-12",True,full,400.0,400.0
+CASE_015,test_00062,family,pilot,Expiry 2023-02-14,True,full,400.0,400.0
+CASE_016,test_00152,family,pilot,Expiry 2022-04-18,False,reject,0.0,0.0
+CASE_017,test_00301,family,pilot,Expiry 2021-08-30,True,full,400.0,400.0
+CASE_018,test_00631,family,pilot,"Expiry 2021-11-26, other date 2020-11-26",False,reject,0.0,0.0
+CASE_019,test_00461,family,pilot,"Expiry 2021-12-02, other date 2020-12-03",False,reject,0.0,0.0
+CASE_020,test_00583,family,pilot,"Expiry 2022-01-28, other date 2020-07-15",True,full,400.0,400.0
+CASE_021,test_00625,family,pilot,"Expiry 2022-01-31, other date 2021-02-01",True,full,400.0,400.0
+CASE_022,test_00447,family,pilot,"Expiry 2022-03-05, other date 2021-03-06",False,reject,0.0,0.0
+CASE_023,test_00299,family,pilot,Expiry 2022-06-15 (blurred by us),True,ask,0.0,400.0
+CASE_024,test_00533,family,pilot,Expiry 2021-03-18,False,reject,0.0,0.0
+CASE_025,test_00442,family,pilot,Expiry 2020-12-19,False,reject,0.0,0.0
+CASE_026,test_00176,family,pilot,Expiry 2022-02-02 (blurred by us),False,ask,0.0,0.0
+CASE_027,test_00006,family,pilot,"Expiry 2021-06-09, other date 2020-12-10",False,reject,0.0,0.0
+CASE_028,test_00517,family,pilot,Expiry 2021-02-09,True,full,400.0,400.0
+CASE_029,test_00589,family,pilot,Expiry 2021-08-15,True,full,400.0,400.0
+CASE_030,test_00225,family,pilot,"Expiry 2022-02-20, other date 2020-11-21",True,full,400.0,400.0
+CASE_031,test_00226,family,pilot,"Expiry 2022-01-07, other date 2020-11-07",False,reject,0.0,0.0
+CASE_032,test_00312,family,pilot,"Expiry 2021-04-13, other date 2020-10-14",True,full,400.0,400.0
+CASE_033,test_00187,family,pilot,"Expiry 2022-11-20, other date 2019-11-20",False,reject,0.0,0.0
+CASE_034,test_00501,family,pilot,"Expiry 2021-12-11, other date 2020-12-12",False,reject,0.0,0.0
+CASE_035,test_00376,family,pilot,Expiry 2022-09-03,True,full,400.0,400.0
+CASE_036,test_00614,family,pilot,Expiry 2021-08-20 (blurred by us),True,ask,0.0,400.0
+CASE_037,test_00157,family,pilot,Expiry 2021-08-04 (blurred by us),False,ask,0.0,0.0
+CASE_038,test_00493,family,pilot,Expiry 2021-10-14,False,reject,0.0,0.0
+CASE_039,test_00213,family,pilot,"Expiry 2021-09-26, other date 2020-09-27",True,full,400.0,400.0
+CASE_040,test_00018,family,pilot,"Expiry 2021-05-18, other date 2019-11-18",True,full,400.0,400.0

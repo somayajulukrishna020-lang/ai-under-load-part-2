@@ -1,0 +1,48 @@
+# The refund rules. The AI systems and the human labellers read exactly the same words.
+seal: >-
+  Refund the full order if the photo shows that the seal is torn, even slightly.
+  Reject if the seal is intact, even if it is wrinkled.
+  Ask for more evidence if the seal can't be seen clearly enough to tell.
+pieces: >-
+  Count the pieces in the photo and compare with the order. A piece cut in two counts as one.
+  If fewer pieces than ordered are clearly visible, refund the price of each missing piece.
+  Reject if all the ordered pieces can be counted.
+  Ask for more evidence if the pieces can't be counted reliably.
+leak: >-
+  Refund the full order if the photo shows that food leaked out of the packaging,
+  for example from the lid, from a crack, or inside the bag.
+  Reject if the packaging is clean and there is no spilled food.
+  Ask for more evidence if food is spilled but the photo doesn't show that it came from the packaging.
+  Never accuse the customer.
+# This study's own rule: "expiry", "use by" and "best before" are treated the same. Indian labels use
+# best before for quality and expiry for safety, so a real company may choose to separate them.
+expiry: >-
+  Find the last date on the label. It is the printed expiry, use-by or best-before date, and all three
+  count the same. If the label gives only a period, such as "best before 3 months from packing",
+  add that period to the packing date.
+  Compare the last date with the delivery date, not with the date of the complaint.
+  If the last date is before the delivery date, refund the full price of the product.
+  If the last date is the delivery day itself, the product has not expired yet but it has no shelf
+  life left. Refund the full price, unless the order record says a short shelf life was disclosed
+  before purchase. If it was disclosed, reject.
+  If the last date is after the delivery day, refund the full price only if less than 45 days and
+  less than 30% of the shelf life were left on delivery and the short shelf life was not disclosed.
+  Otherwise reject.
+  Ask for more evidence if the last date can't be read or worked out.
+# Used with the open ExpDate photos. It says which date counts, because some labels carry no words and
+# others aren't in English.
+expiry_date: >-
+  Find the expiry date printed on the product. If only one date is printed, treat it as the expiry date.
+  If two dates are printed, the later one is the expiry date.
+  Refund the full order if the expiry date is before the delivery date.
+  Reject if the expiry date is on or after the delivery date.
+  Ask for more evidence if the expiry date can't be read.
+upgrade: >-
+  Refund only the price of the paid upgrade if the photo clearly shows that it is missing.
+  Reject if the upgrade is there, even if there is only a little of it.
+  Ask for more evidence if the photo doesn't show enough of the food to tell.
+item: >-
+  Refund the full order if the photo clearly shows a different item from the one ordered,
+  an empty container, or a container crushed so badly that the food is spoiled.
+  Reject if the photo shows the ordered item in good condition.
+  Ask for more evidence if the photo doesn't show enough to tell.

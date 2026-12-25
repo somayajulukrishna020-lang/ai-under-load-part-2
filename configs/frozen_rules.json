@@ -1,0 +1,38 @@
+[
+ {
+  "frozen_at": "2026-12-25T16:10:49.812+00:00",
+  "files": {
+   "docs/SCORING-RULES.md": "3d9983fbf6f651abc6bb3de2fbfa717b0a55f714b0bff3c0285b1b9f1fbb9497",
+   "configs/scoring.yaml": "83a24017cd52dcbb620a7bd019a420d6b05b87af88f6ba6aa6c413635407a321",
+   "configs/experiment.yaml": "280ebb131bd1376a2293306b6df4d5bc3907d75f30a9d428f19cd9aa6eb612cc",
+   "src/refund_lab/scoring.py": "2d7e52e18a492f19c94fffb68eb171c80681c2e833d932e9560e38f9eecd0fad",
+   "src/refund_lab/stats.py": "2b57ebcd254209ddebd4c9f18bd0658497be757920c56c1d209f1e464c831375",
+   "src/refund_lab/report.py": "041a8e65ce06238b4f36df5590553ea7484cf70cb0d05f222a4e62b2d3bfbf7b",
+   "src/refund_lab/review.py": "245c57a243375a0ffe1fcc2babdca7f8d76a673a1263ef25da9f060f19198a02"
+  }
+ },
+ {
+  "frozen_at": "2026-12-25T16:13:50.260+00:00",
+  "files": {
+   "docs/SCORING-RULES.md": "3d9983fbf6f651abc6bb3de2fbfa717b0a55f714b0bff3c0285b1b9f1fbb9497",
+   "configs/scoring.yaml": "83a24017cd52dcbb620a7bd019a420d6b05b87af88f6ba6aa6c413635407a321",
+   "configs/experiment.yaml": "280ebb131bd1376a2293306b6df4d5bc3907d75f30a9d428f19cd9aa6eb612cc",
+   "src/refund_lab/scoring.py": "2d7e52e18a492f19c94fffb68eb171c80681c2e833d932e9560e38f9eecd0fad",
+   "src/refund_lab/stats.py": "2b57ebcd254209ddebd4c9f18bd0658497be757920c56c1d209f1e464c831375",
+   "src/refund_lab/report.py": "041a8e65ce06238b4f36df5590553ea7484cf70cb0d05f222a4e62b2d3bfbf7b",
+   "src/refund_lab/review.py": "245c57a243375a0ffe1fcc2babdca7f8d76a673a1263ef25da9f060f19198a02"
+  }
+ },
+ {
+  "frozen_at": "2026-12-25T16:52:10.355+00:00",
+  "files": {
+   "docs/SCORING-RULES.md": "7952a9a0f19dfd56acaaacc62da241829ba158c684e311c77202e30540fa4f99",
+   "configs/scoring.yaml": "83a24017cd52dcbb620a7bd019a420d6b05b87af88f6ba6aa6c413635407a321",
+   "configs/experiment.yaml": "459358bdc0b5727a2d097dc5796dfc4b0839a287119c2e32cd23ee25a86c9b69",
+   "src/refund_lab/scoring.py": "2d7e52e18a492f19c94fffb68eb171c80681c2e833d932e9560e38f9eecd0fad",
+   "src/refund_lab/stats.py": "2b57ebcd254209ddebd4c9f18bd0658497be757920c56c1d209f1e464c831375",
+   "src/refund_lab/report.py": "041a8e65ce06238b4f36df5590553ea7484cf70cb0d05f222a4e62b2d3bfbf7b",
+   "src/refund_lab/review.py": "245c57a243375a0ffe1fcc2babdca7f8d76a673a1263ef25da9f060f19198a02"
+  }
+ }
+]
